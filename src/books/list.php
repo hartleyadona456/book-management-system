@@ -32,9 +32,19 @@ $books = $pdo->query($sql)->fetchAll();
             <td><?= htmlspecialchars($book['category'] ?? 'None') ?></td>
             <td><?= htmlspecialchars($book['year_published'] ?? '') ?></td>
             <td><?= (int) $book['quantity'] ?></td>
-            <td></td>
+            <td>
+                <a href="edit.php?id=<?= $book['id'] ?>">Edit</a>
+                <form method="post" action="delete.php" style="display:inline"
+                      onsubmit="return confirm('Delete this book?')">
+                    <input type="hidden" name="id" value="<?= $book['id'] ?>">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
         </tr>
         <?php endforeach; ?>
+        <?php if (!$books): ?>
+            <tr><td colspan="7">No books found.</td></tr>
+        <?php endif; ?>
     </table>
 </body>
 </html>
