@@ -15,4 +15,11 @@ CREATE TABLE IF NOT EXISTS books (
     FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL
 );
 
-INSERT INTO categories (name) VALUES ('Fiction'), ('Science'), ('History');
+INSERT INTO categories (name) VALUES
+  ('Fiction'), ('Science'), ('Technology'), ('History');
+
+INSERT INTO books (title, author, isbn, category_id, year_published, quantity) VALUES
+  ('Noli Me Tangere', 'Jose Rizal', '9789712715037', 1, 1887, 5),
+  ('A Brief History of Time', 'Stephen Hawking', '9780553380163', 2, 1988, 3),
+  ('Clean Code', 'Robert C. Martin', '9780132350884', 3, 2008, 4),
+  ('Guns, Germs, and Steel', 'Jared Diamond', '9780393317558', 4, 1997, 2);
